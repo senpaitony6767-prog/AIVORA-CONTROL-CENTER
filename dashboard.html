@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b16"><title>Dashboard — AIVORA Control Center</title><link rel="stylesheet" href="style.css"></head>
+<body class="app-body">
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand side-brand" href="dashboard.html"><span class="brand-mark">A</span><div><b>AIVORA</b><small>CONTROL CENTER</small></div></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="dashboard.html">▦ <span>Overview</span></a>
+    <a class="nav" href="#maintenance">◷ <span>Maintenance</span></a>
+    <a class="nav" href="#announcements">▤ <span>Announcements</span></a>
+    <a class="nav" href="#tools">✧ <span>Tools manager</span></a>
+    <a class="nav" href="#users">♙ <span>Users</span></a>
+    <div class="side-label">SYSTEM</div>
+    <a class="nav" href="#server">◉ <span>Server status</span></a>
+    <a class="nav" href="#security">⌑ <span>Security</span></a>
+    <div class="side-bottom"><div class="admin-chip"><span class="avatar">O</span><div><b>Owner</b><small id="adminEmail">Loading…</small></div></div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button><div><div class="eyebrow">AIVORA / CONTROL CENTER</div><h1>Overview</h1></div><div class="top-right"><span class="live-dot"></span><span>Admin session</span></div></header>
+    <section class="welcome"><div><div class="eyebrow">OWNER CONSOLE</div><h2>Good to see you.</h2><p class="muted">Manage your AIVORA website from one secure place.</p></div><div class="date-pill">● Connected workspace</div></section>
+    <section class="stats">
+      <article class="stat"><span>WEBSITE MODE</span><strong id="modeStat">Checking…</strong><small>Firestore control state</small></article>
+      <article class="stat"><span>ADMIN ACCOUNT</span><strong>Owner</strong><small id="accountStat">Checking access…</small></article>
+      <article class="stat"><span>CONTROL API</span><strong>Not configured</strong><small>Backend setup required</small></article>
+    </section>
+    <section class="panel" id="maintenance">
+      <div class="panel-head"><div><div class="eyebrow">PUBLIC WEBSITE CONTROL</div><h2>Maintenance mode</h2><p class="muted">Show a maintenance notice on the main AIVORA website.</p></div><span class="status" id="maintenanceStatus">Loading</span></div>
+      <div class="toggle-row"><div><b>Enable maintenance</b><p class="muted">Visitors will see your custom maintenance message.</p></div><label class="switch"><input type="checkbox" id="maintenanceToggle"><span></span></label></div>
+      <div class="form-grid">
+        <div><label for="maintenanceTitle">Page title</label><input id="maintenanceTitle" maxlength="100" value="AIVORA is under maintenance"></div>
+        <div><label for="returnTime">Expected return (optional)</label><input id="returnTime" type="datetime-local"></div>
+        <div class="full"><label for="maintenanceMessage">Message for visitors</label><textarea id="maintenanceMessage" maxlength="600" rows="3">We are upgrading our platform. Please check back soon.</textarea></div>
+        <div class="full"><label for="maintenanceReason">Reason (optional)</label><input id="maintenanceReason" maxlength="160" placeholder="e.g. Scheduled platform upgrades"></div>
+      </div>
+      <div class="actions"><button id="saveMaintenance" class="primary">Save website settings</button><span id="maintenanceFeedback" class="message"></span></div>
+    </section>
+    <section class="panel" id="announcements">
+      <div class="eyebrow">COMMUNICATION</div><h2>Website announcement</h2><p class="muted">Publish a notice that your main website can display.</p>
+      <div class="form-grid"><div class="full"><label for="announcementText">Announcement text</label><textarea id="announcementText" rows="2" maxlength="300" placeholder="Write an update for your visitors…"></textarea></div></div>
+      <div class="actions"><button id="saveAnnouncement" class="secondary">Publish announcement</button><span id="announcementFeedback" class="message"></span></div>
+    </section>
+    <section class="panel" id="server">
+      <div class="eyebrow">INFRASTRUCTURE</div><h2>Server & deployment</h2><p class="muted">Your current main site is a Render Static Site. It does not have a persistent server process to start or stop like a Node server.</p>
+      <div class="notice"><b>Secure integration not connected</b><p>Actual Render deployment actions need a private backend and a Render API key stored only in backend environment variables. No start, stop, shutdown or restart action is enabled in this starter.</p></div>
+    </section>
+    <section class="panel" id="tools"><div class="eyebrow">CONTENT</div><h2>AI tools manager</h2><p class="muted">Next integration: manage tool records in Firestore after confirming your existing collection structure.</p></section>
+    <section class="panel" id="users"><div class="eyebrow">ACCOUNTS</div><h2>User management</h2><p class="muted">Next integration: secure user lookup and account actions through Firebase Admin SDK. Do not grant premium access from the browser.</p></section>
+    <section class="panel" id="security"><div class="eyebrow">SECURITY</div><h2>Owner access</h2><p class="muted">This panel checks the Firebase custom claim <code>admin: true</code>. Your account must be granted that claim by a trusted server-side process. A normal Firebase sign-in alone does not make an account an admin.</p></section>
+    <footer>© <span id="year"></span> AIVORA · Control Center</footer>
+  </main>
+</div>
+<script type="module" src="dashboard.js"></script>
+</body></html>

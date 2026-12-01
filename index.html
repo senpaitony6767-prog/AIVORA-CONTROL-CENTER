@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16"><title>AIVORA Control Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand"><span class="brand-mark">A</span><div><b>AIVORA</b><small>CONTROL CENTER</small></div></div>
+      <div class="eyebrow">PRIVATE ADMIN ACCESS</div>
+      <h1>Welcome back.</h1><p class="muted">Sign in with your authorized Firebase account.</p>
+      <form id="loginForm">
+        <label>Email address</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+        <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <button class="primary" type="submit">Sign in <span>↗</span></button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+      <div class="auth-foot">Protected admin area · AIVORA</div>
+    </section>
+  </main>
+  <script type="module" src="login.js"></script>
+</body></html>
