@@ -1,40 +1,45 @@
-AIVORA CONTROL CENTER — STARTER BUILD
-======================================
+AIVORA CONTROL CENTER — OWNER-UID BUILD
+=======================================
 
-This is a separate Render Static Site admin frontend. It is designed to connect to
-your EXISTING Firebase project (aivora-5cc11). It does not replace or modify your
-main AIVORA website.
+This replaces the custom-claim bootstrap requirement with a fixed owner UID check.
+It uses the existing Firebase Web SDK configuration in firebase-config.js and does
+not require a Firebase Admin SDK private key, service-account JSON, or bootstrap secret.
 
-IMPORTANT: This starter is not a fully deployed control system yet.
-- Replace firebase-config.js placeholder values with the existing Firebase Web App config.
-- Admin sign-in checks the Firebase custom claim: admin === true.
-- Your owner account must be granted the admin custom claim by a trusted server-side
-  process (Firebase Admin SDK). Do not set admin claims from browser JavaScript.
-- The maintenance/announcement editor writes to Firestore:
-  collection: site_control
-  document: public
-- Your MAIN WEBSITE still needs a small integration to read site_control/public
-  and display the maintenance screen/announcement. Until that is integrated,
-  saving settings here will not change the public website.
-- Your Firestore rules must allow only the verified admin claim to write this document.
-- Render API keys, Firebase service-account keys, and private credentials must NEVER
-  be placed in this static site's HTML/JS files.
+IMPORTANT SECURITY NOTES
+- The browser-side UID check controls the UI only. Firestore Security Rules are the
+  actual security boundary and MUST also restrict writes to the exact owner UID.
+- Do not replace your entire existing Firestore ruleset. Merge the match block below
+  into the existing service cloud.firestore rules, inside the existing
+  `match /databases/{database}/documents { ... }` block.
+- This control center writes only to: site_control/public.
+- Your main website still needs to read site_control/public to display maintenance
+  mode and announcements. Saving here does not yet change the public website.
+- This build does not provide user/premium management, payments, analytics, or Render
+  service operations.
 
-DEPLOY ON RENDER
-1. Create a NEW GitHub repository: AIVORA-CONTROL-CENTER.
-2. Upload all files from this ZIP into the repository root (not inside an extra folder).
-3. In Render, create a NEW Static Site connected to that repository.
-4. Build command: leave blank. Publish directory: .
-5. Deploy. The public login page will appear, but sign-in will work only after Firebase
-   config is added and the owner custom claim is provisioned.
-6. Add a redirect/rewrite only if needed; keep dashboard.html protected by its own
-   Firebase claim check (already included).
+FIRESTORE RULES — MERGE THIS MATCH BLOCK
 
-DO NOT DELETE OR REPLACE your existing AIVORA repository or Firebase project.
+match /site_control/{docId} {
+  allow read: if request.auth != null;
+  allow create, update, delete: if request.auth != null
+    && request.auth.uid == "ctTqsyFFHJcnpPThdruFFdyfTns2";
+}
 
-NEXT REQUIRED INTEGRATION
-A. Confirm the exact existing Firebase web config file and current Firestore rules.
-B. Provision admin:true custom claim for the owner's Firebase UID using a trusted
-   Firebase Admin SDK environment.
-C. Add the main website's maintenance/announcement reader.
-D. Build a separate secure backend before enabling Render deployment operations.
+If there is already a match for /site_control/{docId}, edit that existing match instead
+of adding a duplicate. Keep all unrelated rules unchanged. Review rules before Publish.
+
+DEPLOY UPDATE
+1. In GitHub, open the AIVORA-CONTROL-CENTER repository.
+2. Upload/replace these files in the repository ROOT:
+   - login.js
+   - dashboard.js
+   - README.txt
+3. Also upload the NEW file owner-config.js to the repository ROOT.
+4. Do not replace firebase-config.js, firebase.js, HTML, or CSS files.
+5. Commit changes. Render should automatically redeploy the Static Site.
+
+IMPORTANT CLEANUP
+- The separate AIVORA-OWNER-BACKEND service is not needed for this build.
+- Do not generate or upload a Firebase service-account private key.
+- Do not enable BOOTSTRAP_ENABLED. Keep it false. Once the UID-based admin site is
+  working, remove the unused owner-backend service and its private GitHub repository.
